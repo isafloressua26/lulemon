@@ -1,0 +1,176 @@
+:root{
+  /* Colores base Lululemon */
+  --c-primary: 0 80% 36%;     /* #BC1C23 — Rojo Lululemon */
+  --c-secondary: 0 0% 10%;    /* #1A1A1A — Gris oscuro */
+  --c-accent: 0 0% 100%;      /* #FFFFFF — Blanco */
+  --c-dark: 0 0% 10%;         /* Gris oscuro */
+  --c-light: 0 0% 96%;        /* Gris claro */
+
+  /* Overrides Bootstrap */
+  --bs-primary: hsl(var(--c-primary));
+  --bs-secondary: hsl(var(--c-secondary));
+  --bs-danger: hsl(var(--c-primary));
+  --bs-dark: hsl(var(--c-dark));
+  --bs-light: hsl(var(--c-light));
+}
+
+/* Fondo y tipografía base */
+body{
+  margin:16px;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:hsl(var(--c-dark));
+  background:hsl(var(--c-light));
+  transition: background 0.3s ease; /* transición suave para cambio dinámico */
+}
+
+/* Títulos y texto */
+h1{
+  color:hsl(var(--c-primary));
+  border-bottom:4px solid currentColor;
+}
+h2{ color:hsl(var(--c-secondary)); }
+p{ font-size:18px; color:hsl(var(--c-dark) / 0.85); }
+
+/* Listas y tablas */
+li{ color:hsl(var(--c-primary)); }
+th{ color:hsl(var(--c-secondary)); }
+td{ color:hsl(var(--c-primary)); }
+
+/* Enlaces */
+a{
+  color:hsl(var(--c-primary));
+  border-bottom:2px solid currentColor;
+  text-decoration:none;
+}
+a:hover{ color:hsl(var(--c-primary) / 0.8); }
+
+/* Banner promo */
+#banner{
+  background:hsl(var(--c-primary)) !important;
+  color:hsl(var(--c-accent)) !important;
+  padding:20px;
+  text-align:center;
+}
+
+/* Cards */
+.card{
+  border-color:hsl(var(--c-secondary) / 0.15);
+  background:hsl(var(--c-light));
+}
+.card .card-title{ color:hsl(var(--c-secondary)); }
+
+/* Botones */
+.btn-primary{ 
+  --bs-btn-bg: hsl(var(--c-primary));
+  --bs-btn-border-color: hsl(var(--c-primary));
+  --bs-btn-hover-bg: hsl(var(--c-secondary));
+  --bs-btn-hover-border-color: hsl(var(--c-secondary));
+}
+.btn-outline-danger{
+  --bs-btn-color: hsl(var(--c-primary));
+  --bs-btn-border-color: hsl(var(--c-primary));
+  --bs-btn-hover-bg: hsl(var(--c-primary));
+  --bs-btn-hover-border-color: hsl(var(--c-primary));
+  --bs-btn-hover-color: hsl(var(--c-accent));
+}
+
+/* WhatsApp flotante */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background:hsl(var(--c-primary));
+  color: hsl(var(--c-accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+  z-index: 1055;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease, opacity .2s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+.whatsapp-float.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  background:hsl(var(--c-secondary));
+  transform: scale(1.08);
+}
+
+/* Ajustes responsive */
+@media (max-width: 575.98px) {
+  footer { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; }
+}
+
+/* ====== BOTÓN DE WHATSAPP ====== */
+.whatsapp-btn {
+  position: fixed;       /* Siempre visible */
+  bottom: 20px;          /* Distancia desde abajo */
+  right: 20px;           /* Distancia desde la derecha */
+  font-size: 36px;       /* Tamaño del icono */
+  color: #25D366;        /* Color WhatsApp */
+  z-index: 9999;         /* Encima de todo */
+  text-decoration: none;
+}
+
+/* ====== CARRITO ====== */
+#carrito-app {
+  position: fixed;       /* Flotante */
+  top: 100px;            /* Distancia desde arriba */
+  right: 20px;           /* Distancia desde la derecha */
+  width: 250px;
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#lista-carrito {
+  list-style: none;
+  padding: 0;
+}
+
+#lista-carrito li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+
+#carrito-app {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: white;
+  border: 2px solid #d6001c;
+  border-radius: 15px;
+  padding: 1rem;
+  width: 320px;
+  display: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+#carrito-app.mostrar {
+  display: block;
+}
+
+#contador-carrito {
+  font-size: 0.8rem;
+}
